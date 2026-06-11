@@ -1,0 +1,78 @@
+<!-- page header -->
+<header class="shop-hero">
+  <div class="container">
+    <span class="eyebrow">The collection</span>
+    <h1 class="display">Shop everything</h1>
+    <p class="lead">{{ results().length }} considered objects, ready for their next home.</p>
+  </div>
+</header>
+
+<div class="container shop">
+  <!-- ---------------- sidebar filters ---------------- -->
+  <aside class="filters" [class.filters--open]="filtersOpen()">
+    <div class="filters__head">
+      <h2>Filters</h2>
+      <button class="filters__clear" type="button" (click)="clearAll()">Clear all</button>
+    </div>
+
+    <div class="filters__group">
+      <h3>Search</h3>
+      <div class="filters__search">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+        <input type="search" placeholder="Search products…" [value]="search()" (input)="onSearch($any($event.target).value)" aria-label="Search products" />
+      </div>
+    </div>
+
+    <div class="filters__group">
+      <h3>Category</h3>
+      <div class="filters__cats">
+        @for (cat of categories; track cat) {
+          <button class="chip" [class.chip--active]="isActive(cat)" (click)="toggleCat(cat)">{{ cat }}</button>
+        }
+      </div>
+    </div>
+
+    <div class="filters__group">
+      <h3>Max price <span class="muted">· up to ${{ maxPrice() }}</span></h3>
+      <input class="filters__range" type="range" min="40" max="320" step="10" [value]="maxPrice()" (input)="onPrice($any($event.target).value)" aria-label="Maximum price" />
+      <div class="filters__range-labels"><span>$40</span><span>$320</span></div>
+    </div>
+
+    <button class="btn btn--primary btn--block filters__apply" type="button" (click)="toggleFilters()">
+      Show {{ results().length }} results
+    </button>
+  </aside>
+
+  <!-- ---------------- results ---------------- -->
+  <section class="results">
+    <div class="results__bar">
+      <button class="results__toggle" type="button" (click)="toggleFilters()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+        Filters
+      </button>
+      <span class="results__count muted">{{ results().length }} products</span>
+      <label class="results__sort">
+        <span>Sort</span>
+        <select (change)="setSort($any($event.target).value)">
+          @for (opt of sortOptions; track opt.key) {
+            <option [value]="opt.key" [selected]="sort() === opt.key">{{ opt.label }}</option>
+          }
+        </select>
+      </label>
+    </div>
+
+    @if (results().length > 0) {
+      <div class="results__grid">
+        @for (p of results(); track p.id; let i = $index) {
+          <div [appReveal]="(i % 4) * 70"><app-product-card [product]="p" /></div>
+        }
+      </div>
+    } @else {
+      <div class="results__empty">
+        <h3>Nothing matches those filters</h3>
+        <p class="muted">Try widening your price range or clearing a category.</p>
+        <button class="btn btn--primary" type="button" (click)="clearAll()">Clear filters</button>
+      </div>
+    }
+  </section>
+</div>

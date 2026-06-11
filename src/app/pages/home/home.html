@@ -1,0 +1,158 @@
+<!-- ============================ HERO ============================ -->
+<section class="hero">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <span class="eyebrow" [appReveal]="0">Home &amp; Lifestyle · Est. 2026</span>
+      <h1 class="display" [appReveal]="80">
+        Considered objects<br />for a <em>well-lived</em> home.
+      </h1>
+      <p class="lead" [appReveal]="160">
+        Lighting, ceramics and textiles made slowly, by hand, and built to be lived with — not looked at.
+      </p>
+      <div class="hero__cta" [appReveal]="240">
+        <a class="btn btn--clay" routerLink="/shop">Shop the collection</a>
+        <a class="btn btn--ghost" routerLink="/about">Our studio</a>
+      </div>
+      <div class="hero__stats" [appReveal]="320">
+        <div><strong>4.9★</strong><span>1,400+ reviews</span></div>
+        <div><strong>Free</strong><span>shipping over $150</span></div>
+        <div><strong>30-day</strong><span>easy returns</span></div>
+      </div>
+    </div>
+
+    <div class="hero__media" [appReveal]="120">
+      <img class="hero__img" src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=900&q=80" alt="A warm, styled living room corner" loading="eager" />
+      <div class="hero__float">
+        <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=200&q=80" alt="Aurelia Table Lamp" />
+        <div>
+          <span class="hero__float-name">Aurelia Table Lamp</span>
+          <span class="hero__float-price">$189</span>
+        </div>
+        <a class="hero__float-btn" routerLink="/product/aurelia-table-lamp" aria-label="View product">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= MARQUEE ========================== -->
+<div class="marquee">
+  <div class="marquee__track">
+    @for (i of [1,2]; track i) {
+      <span>Hand-finished</span><span class="dot">✦</span>
+      <span>Made to last</span><span class="dot">✦</span>
+      <span>Sustainably sourced</span><span class="dot">✦</span>
+      <span>Designed in-studio</span><span class="dot">✦</span>
+      <span>Free shipping over $150</span><span class="dot">✦</span>
+    }
+  </div>
+</div>
+
+<!-- ======================== CATEGORIES ======================== -->
+<section class="section container">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow" [appReveal]="0">Browse</span>
+      <h2 [appReveal]="60">Shop by category</h2>
+    </div>
+    <a class="link-arrow" routerLink="/shop">View all
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+
+  <div class="cats">
+    @for (c of categories; track c.name; let i = $index) {
+      <a class="cat" [routerLink]="['/shop']" [queryParams]="{ category: c.name }" [appReveal]="i * 90">
+        <img [src]="c.image" [alt]="c.name" loading="lazy" />
+        <div class="cat__overlay">
+          <span>{{ c.name }}</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+      </a>
+    }
+  </div>
+</section>
+
+<!-- ======================= BESTSELLERS ======================== -->
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow" [appReveal]="0">Loved by many</span>
+        <h2 [appReveal]="60">Bestsellers</h2>
+      </div>
+      <a class="link-arrow" routerLink="/shop">Shop all
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+    <div class="grid">
+      @for (p of bestsellers; track p.id; let i = $index) {
+        <div [appReveal]="i * 80"><app-product-card [product]="p" /></div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ========================= EDITORIAL ======================== -->
+<section class="editorial container">
+  <div class="editorial__media" [appReveal]="0">
+    <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=900&q=80" alt="A maker's hands at work" loading="lazy" />
+  </div>
+  <div class="editorial__copy" [appReveal]="120">
+    <span class="eyebrow">Our philosophy</span>
+    <h2>We believe a home should be<br /><em class="serif">assembled, never decorated.</em></h2>
+    <p class="lead">Each Lumièn piece begins in our studio and is finished by the hands of makers we know by name. We choose honest materials, design for longevity, and ship in plastic-free packaging — because the best objects are the ones you keep.</p>
+    <a class="btn btn--primary" routerLink="/about">Read our story
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ======================= NEW ARRIVALS ======================= -->
+<section class="section container">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow" [appReveal]="0">Just landed</span>
+      <h2 [appReveal]="60">New arrivals</h2>
+    </div>
+    <a class="link-arrow" routerLink="/shop">Shop all
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+  <div class="grid">
+    @for (p of newArrivals; track p.id; let i = $index) {
+      <div [appReveal]="i * 80"><app-product-card [product]="p" /></div>
+    }
+  </div>
+</section>
+
+<!-- ======================= TESTIMONIALS ======================= -->
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <div>
+        <span class="eyebrow" [appReveal]="0">Kind words</span>
+        <h2 [appReveal]="60">Loved in homes everywhere</h2>
+      </div>
+    </div>
+    <div class="quotes">
+      @for (t of testimonials; track t.name; let i = $index) {
+        <figure class="quote" [appReveal]="i * 100">
+          <div class="quote__stars">★★★★★</div>
+          <blockquote>“{{ t.quote }}”</blockquote>
+          <figcaption>{{ t.name }} · <span class="muted">{{ t.place }}</span></figcaption>
+        </figure>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ========================== CTA BAND ======================== -->
+<section class="cta-band">
+  <div class="container cta-band__inner" [appReveal]="0">
+    <h2>Bring something beautiful home.</h2>
+    <p class="lead">Free shipping over $150, and a 30-day welcome home guarantee.</p>
+    <a class="btn btn--light" routerLink="/shop">Start shopping</a>
+  </div>
+</section>

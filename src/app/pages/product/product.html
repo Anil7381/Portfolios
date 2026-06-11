@@ -1,0 +1,127 @@
+@if (product(); as p) {
+  <!-- breadcrumb -->
+  <nav class="crumb container">
+    <a routerLink="/">Home</a> <span>/</span>
+    <a routerLink="/shop">Shop</a> <span>/</span>
+    <a routerLink="/shop" [queryParams]="{ category: p.category }">{{ p.category }}</a> <span>/</span>
+    <span class="crumb__current">{{ p.name }}</span>
+  </nav>
+
+  <section class="pd container">
+    <!-- gallery -->
+    <div class="pd__gallery">
+      <div class="pd__thumbs">
+        @for (img of p.images; track img; let i = $index) {
+          <button class="pd__thumb" [class.is-active]="activeImage() === i" (click)="setImage(i)" [attr.aria-label]="'View image ' + (i + 1)">
+            <img [src]="img" [alt]="p.name + ' view ' + (i + 1)" loading="lazy" />
+          </button>
+        }
+      </div>
+      <div class="pd__stage">
+        @if (p.badge) {
+          <span class="tag" [class.tag--sage]="p.badge === 'New'" [class.tag--ink]="p.badge === 'Limited'">{{ p.badge }}</span>
+        }
+        <img class="pd__main" [src]="p.images[activeImage()]" [alt]="p.name" />
+      </div>
+    </div>
+
+    <!-- info -->
+    <div class="pd__info">
+      <span class="pd__cat eyebrow">{{ p.category }}</span>
+      <h1 class="pd__name">{{ p.name }}</h1>
+
+      <div class="pd__meta">
+        <span class="pd__stars">
+          @for (s of [1,2,3,4,5]; track s) {
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.7 1.4 6.8L12 17.8 5.9 20.5l1.4-6.8L2.2 9l6.9-.7z"/></svg>
+          }
+        </span>
+        <span class="muted">{{ p.rating }} · {{ p.reviews }} reviews</span>
+      </div>
+
+      <div class="pd__price">
+        <span class="pd__now">{{ p.price | currency:'USD':'symbol':'1.0-0' }}</span>
+        @if (p.compareAt) {
+          <span class="pd__was">{{ p.compareAt | currency:'USD':'symbol':'1.0-0' }}</span>
+          <span class="pd__save">Save {{ p.compareAt - p.price | currency:'USD':'symbol':'1.0-0' }}</span>
+        }
+      </div>
+
+      <p class="pd__tagline">{{ p.tagline }}</p>
+
+      <!-- colour -->
+      <div class="pd__opt">
+        <span class="pd__opt-label">Colour</span>
+        <div class="pd__colors">
+          @for (c of p.colors; track c) {
+            <button class="pd__swatch" [class.is-active]="color() === c" [style.background]="c" (click)="pickColor(c)" [attr.aria-label]="'Select colour ' + c"></button>
+          }
+        </div>
+      </div>
+
+      <!-- qty + add -->
+      <div class="pd__buy">
+        <div class="stepper stepper--lg">
+          <button type="button" (click)="decQty()" aria-label="Decrease quantity">−</button>
+          <span>{{ qty() }}</span>
+          <button type="button" (click)="incQty()" aria-label="Increase quantity">+</button>
+        </div>
+        <button class="btn btn--clay pd__add" type="button" [disabled]="!p.inStock" (click)="addToCart()">
+          @if (!p.inStock) { Sold out }
+          @else if (added()) { ✓ Added to cart }
+          @else { Add to cart — {{ p.price * qty() | currency:'USD':'symbol':'1.0-0' }} }
+        </button>
+      </div>
+
+      <ul class="pd__assure">
+        <li>✦ Free shipping over $150</li>
+        <li>✦ 30-day easy returns</li>
+        <li>✦ Plastic-free packaging</li>
+      </ul>
+
+      <!-- accordions -->
+      <div class="pd__acc">
+        <div class="acc" [class.acc--open]="openAccordion() === 'details'">
+          <button class="acc__head" type="button" (click)="toggleAccordion('details')">Description<span class="acc__sign"></span></button>
+          <div class="acc__body"><p>{{ p.description }}</p></div>
+        </div>
+        <div class="acc" [class.acc--open]="openAccordion() === 'materials'">
+          <button class="acc__head" type="button" (click)="toggleAccordion('materials')">Materials &amp; care<span class="acc__sign"></span></button>
+          <div class="acc__body">
+            <ul class="pd__materials">
+              @for (m of p.materials; track m) { <li>{{ m }}</li> }
+            </ul>
+            <p class="muted">Wipe clean with a soft, dry cloth. Avoid harsh solvents.</p>
+          </div>
+        </div>
+        <div class="acc" [class.acc--open]="openAccordion() === 'shipping'">
+          <button class="acc__head" type="button" (click)="toggleAccordion('shipping')">Shipping &amp; returns<span class="acc__sign"></span></button>
+          <div class="acc__body"><p>Carbon-neutral delivery in 3–5 business days. Free over $150. Return anything within 30 days for a full refund.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- related -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">You may also like</span>
+          <h2>Pairs well with</h2>
+        </div>
+      </div>
+      <div class="pd__related">
+        @for (r of related(); track r.id; let i = $index) {
+          <div [appReveal]="i * 80"><app-product-card [product]="r" /></div>
+        }
+      </div>
+    </div>
+  </section>
+} @else {
+  <div class="pd__missing container">
+    <h1 class="display">Not found</h1>
+    <p class="lead">We couldn't find that piece. It may have sold out or moved.</p>
+    <button class="btn btn--primary" type="button" (click)="goShop()">Back to shop</button>
+  </div>
+}

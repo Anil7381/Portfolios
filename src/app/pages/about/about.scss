@@ -1,0 +1,82 @@
+.ab-hero {
+  padding-block: clamp(48px, 7vw, 96px) clamp(32px, 4vw, 56px);
+  max-width: 1000px;
+}
+.ab-hero .eyebrow { display: block; margin-bottom: 18px; }
+.ab-hero .display { margin-bottom: 26px; }
+.ab-hero .display em { color: var(--clay); }
+
+.ab-banner {
+  height: clamp(280px, 42vw, 540px);
+  overflow: hidden;
+}
+.ab-banner img { width: 100%; height: 100%; object-fit: cover; }
+
+.ab-story {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+  padding-block: clamp(56px, 9vw, 120px);
+}
+.ab-story__media img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--r-lg);
+  background: var(--paper-2);
+}
+.ab-story__copy .eyebrow { display: block; margin-bottom: 14px; }
+.ab-story__copy h2 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); margin-bottom: 20px; }
+.ab-story__copy p { color: var(--ink-soft); margin-bottom: 16px; max-width: 52ch; }
+
+/* values */
+.ab-values {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(16px, 2vw, 28px);
+}
+.ab-value {
+  padding: 30px 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--card);
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+}
+.ab-value:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.ab-value__num {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--clay);
+  display: block;
+  margin-bottom: 14px;
+}
+.ab-value h3 { font-size: 1.3rem; margin-bottom: 8px; }
+.ab-value p { font-size: .92rem; color: var(--ink-soft); }
+
+/* stats */
+.ab-stats { background: var(--ink); color: var(--paper); padding-block: clamp(48px, 7vw, 88px); }
+.ab-stats__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  text-align: center;
+}
+.ab-stat strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  color: var(--paper);
+}
+.ab-stat span { font-size: .9rem; color: rgba(250, 246, 240, .65); }
+
+@media (max-width: 900px) {
+  .ab-story { grid-template-columns: 1fr; }
+  .ab-story__media { order: -1; }
+  .ab-values { grid-template-columns: repeat(2, 1fr); }
+  .ab-stats__grid { grid-template-columns: repeat(2, 1fr); gap: 32px 24px; }
+}
+@media (max-width: 520px) {
+  .ab-values { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,69 @@
+<div class="scrim" [class.scrim--show]="cart.isOpen()" (click)="cart.close()"></div>
+
+<aside class="drawer" [class.drawer--open]="cart.isOpen()" role="dialog" aria-label="Shopping cart" aria-modal="true">
+  <header class="drawer__head">
+    <h2>Your cart <span class="muted">({{ cart.count() }})</span></h2>
+    <button class="drawer__close" type="button" (click)="cart.close()" aria-label="Close cart">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </header>
+
+  @if (cart.count() > 0) {
+    <!-- free shipping progress -->
+    <div class="drawer__ship">
+      @if (remaining() > 0) {
+        <p>You're <strong>{{ remaining() | currency:'USD':'symbol':'1.0-0' }}</strong> away from free shipping</p>
+      } @else {
+        <p>🎉 You've unlocked <strong>free shipping</strong></p>
+      }
+      <div class="drawer__track"><span [style.width.%]="progress()"></span></div>
+    </div>
+
+    <ul class="drawer__lines">
+      @for (line of cart.lines(); track line.product.id + line.color) {
+        <li class="line">
+          <a class="line__img" [routerLink]="['/product', line.product.slug]" (click)="cart.close()">
+            <img [src]="line.product.images[0]" [alt]="line.product.name" loading="lazy" />
+          </a>
+          <div class="line__info">
+            <div class="line__top">
+              <a [routerLink]="['/product', line.product.slug]" (click)="cart.close()" class="line__name">{{ line.product.name }}</a>
+              <button class="line__remove" type="button" (click)="cart.remove(line.product.id, line.color)" aria-label="Remove item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+              </button>
+            </div>
+            <span class="line__swatch" [style.background]="line.color"></span>
+            <div class="line__bottom">
+              <div class="stepper">
+                <button type="button" (click)="cart.setQty(line.product.id, line.color, line.qty - 1)" aria-label="Decrease quantity">−</button>
+                <span>{{ line.qty }}</span>
+                <button type="button" (click)="cart.setQty(line.product.id, line.color, line.qty + 1)" aria-label="Increase quantity">+</button>
+              </div>
+              <span class="line__price">{{ line.product.price * line.qty | currency:'USD':'symbol':'1.0-0' }}</span>
+            </div>
+          </div>
+        </li>
+      }
+    </ul>
+
+    <footer class="drawer__foot">
+      <div class="drawer__row"><span>Subtotal</span><span>{{ cart.subtotal() | currency:'USD':'symbol':'1.0-0' }}</span></div>
+      <div class="drawer__row muted">
+        <span>Shipping</span>
+        <span>{{ cart.shipping() === 0 ? 'Free' : (cart.shipping() | currency:'USD':'symbol':'1.0-0') }}</span>
+      </div>
+      <div class="drawer__row drawer__row--total"><span>Total</span><span>{{ cart.total() | currency:'USD':'symbol':'1.0-0' }}</span></div>
+      <button class="btn btn--clay btn--block" type="button">Checkout</button>
+      <button class="drawer__continue" type="button" (click)="cart.close()">Continue shopping</button>
+    </footer>
+  } @else {
+    <div class="drawer__empty">
+      <div class="drawer__empty-icon">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      </div>
+      <h3>Your cart is empty</h3>
+      <p class="muted">Beautiful things are waiting to be found.</p>
+      <a class="btn btn--primary" routerLink="/shop" (click)="cart.close()">Browse the shop</a>
+    </div>
+  }
+</aside>

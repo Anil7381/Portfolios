@@ -1,0 +1,43 @@
+<a class="card" [routerLink]="['/product', product().slug]">
+  <div class="card__media">
+    @if (product().badge) {
+      <span class="tag" [class.tag--sage]="product().badge === 'New'"
+            [class.tag--ink]="product().badge === 'Limited'">{{ product().badge }}</span>
+    }
+    @if (!product().inStock) {
+      <span class="card__soldout">Sold out</span>
+    }
+
+    <img class="card__img card__img--front" [src]="product().images[0]" [alt]="product().name" loading="lazy" />
+    @if (product().images[1]) {
+      <img class="card__img card__img--back" [src]="product().images[1]" [alt]="product().name + ' alternate view'" loading="lazy" />
+    }
+
+    @if (product().inStock) {
+      <button class="card__add" type="button" (click)="quickAdd($event)" aria-label="Add to cart">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+        <span>Add to cart</span>
+      </button>
+    }
+  </div>
+
+  <div class="card__body">
+    <div class="card__row">
+      <span class="card__cat">{{ product().category }}</span>
+      <span class="card__rating">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.7 1.4 6.8L12 17.8 5.9 20.5l1.4-6.8L2.2 9l6.9-.7z"/></svg>
+        {{ product().rating }}
+      </span>
+    </div>
+    <h3 class="card__name">{{ product().name }}</h3>
+    <p class="card__tagline">{{ product().tagline }}</p>
+    <div class="card__price">
+      <span class="card__now">{{ product().price | currency:'USD':'symbol':'1.0-0' }}</span>
+      @if (product().compareAt) {
+        <span class="card__was">{{ product().compareAt | currency:'USD':'symbol':'1.0-0' }}</span>
+      }
+    </div>
+  </div>
+</a>

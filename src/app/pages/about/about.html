@@ -1,0 +1,63 @@
+<!-- hero -->
+<section class="ab-hero container">
+  <span class="eyebrow" [appReveal]="0">Our studio</span>
+  <h1 class="display" [appReveal]="80">Objects made slowly,<br />for homes lived in <em>fully.</em></h1>
+  <p class="lead" [appReveal]="160">Lumièn began with a simple frustration: too much of what fills our homes is designed to be replaced. We set out to make the opposite — considered objects, honestly made, built to be kept.</p>
+</section>
+
+<section class="ab-banner">
+  <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1600&q=80" alt="A bright, considered interior" loading="lazy" />
+</section>
+
+<!-- story -->
+<section class="ab-story container">
+  <div class="ab-story__media" [appReveal]="0">
+    <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=900&q=80" alt="A maker at the workbench" loading="lazy" />
+  </div>
+  <div class="ab-story__copy" [appReveal]="120">
+    <span class="eyebrow">Since 2026</span>
+    <h2>A small studio with a long view.</h2>
+    <p>We work with a tight circle of independent makers — a glassblower in the north, a family weaving mill, a ceramicist who has thrown the same mug for twenty years. We design together, prototype slowly, and only release a piece when it earns its place.</p>
+    <p>Nothing here is mass-produced. That means we make less, but what we make is meant to last a lifetime — and to look better the longer you live with it.</p>
+  </div>
+</section>
+
+<!-- values -->
+<section class="section container">
+  <div class="section-head section-head--center">
+    <div>
+      <span class="eyebrow" [appReveal]="0">What we stand for</span>
+      <h2 [appReveal]="60">Four things we won't compromise</h2>
+    </div>
+  </div>
+  <div class="ab-values">
+    @for (v of values; track v.title; let i = $index) {
+      <article class="ab-value" [appReveal]="i * 90">
+        <span class="ab-value__num">0{{ i + 1 }}</span>
+        <h3>{{ v.title }}</h3>
+        <p>{{ v.body }}</p>
+      </article>
+    }
+  </div>
+</section>
+
+<!-- stats -->
+<section class="ab-stats">
+  <div class="container ab-stats__grid">
+    @for (s of stats; track s.label; let i = $index) {
+      <div class="ab-stat" [appReveal]="i * 70">
+        <strong>{{ s.value }}</strong>
+        <span>{{ s.label }}</span>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- cta -->
+<section class="cta-band">
+  <div class="container cta-band__inner" [appReveal]="0">
+    <h2>Find your next keepsake.</h2>
+    <p class="lead">Explore the full collection — made to be lived with.</p>
+    <a class="btn btn--light" routerLink="/shop">Shop the collection</a>
+  </div>
+</section>
